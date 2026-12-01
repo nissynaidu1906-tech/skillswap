@@ -1,0 +1,17 @@
+[build]
+  # The deployable site is the Vite + React app in frontend/
+  base = "frontend"
+  command = "npm run build"
+  # Relative to base: Vite writes the production build to frontend/dist
+  publish = "dist"
+
+[build.environment]
+  # Vite 8 requires Node ^20.19.0 || >=22.12.0
+  NODE_VERSION = "22"
+
+# The app uses client-side routing (React Router BrowserRouter), so serve
+# index.html for any path that isn't a real file (e.g. /login, /dashboard).
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

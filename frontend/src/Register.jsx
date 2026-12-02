@@ -4,6 +4,9 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import "./App.css";
 
+import API_URL from "./api";
+ 
+
 function Register() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -22,20 +25,17 @@ function Register() {
     }
 
     try {
-      const response = await fetch(
-        "http://localhost:5001/api/register",
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify({
-            name: name.trim(),
-            email: email.trim(),
-            password,
-          }),
-        }
-      );
+      const response = await fetch(`${API_URL}/api/register`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          name: name.trim(),
+          email: email.trim(),
+          password,
+        }),
+      });
 
       const data = await response.json();
 

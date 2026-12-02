@@ -1,8 +1,7 @@
 
 import React, { useEffect, useState } from "react";
 
-const API_URL = "http://localhost:5001";
-
+import API_URL from "./api";
 function Profile() {
   const storedUser = JSON.parse(localStorage.getItem("user") || "null");
 

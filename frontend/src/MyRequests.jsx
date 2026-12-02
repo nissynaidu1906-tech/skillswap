@@ -1,7 +1,12 @@
 
 
+
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
+import API_URL from "./api";
+
+
+
 
 function MyRequests() {
   const [requests, setRequests] = useState([]);
@@ -21,7 +26,7 @@ function MyRequests() {
         }
 
         const response = await fetch(
-          `http://localhost:5001/api/my-requests/${user.id}`
+          `${API_URL}/api/my-requests/${user.id}`
         );
 
         const data = await response.json();
@@ -32,12 +37,14 @@ function MyRequests() {
         }
 
         setRequests(data);
+
         setMessage(
           data.length === 0
             ? "You have not sent any requests yet."
             : ""
         );
       } catch (error) {
+        console.error(error);
         setMessage("Could not connect to backend.");
       }
     }
@@ -58,9 +65,10 @@ function MyRequests() {
       }
 
       setLoadingId(requestId);
+      setMessage("");
 
       const response = await fetch(
-        `http://localhost:5001/api/requests/${requestId}/complete`,
+        `${API_URL}/api/requests/${requestId}/complete`,
         {
           method: "PATCH",
           headers: {
@@ -75,7 +83,9 @@ function MyRequests() {
       const data = await response.json();
 
       if (!response.ok) {
-        setMessage(data.message || "Could not complete exchange.");
+        setMessage(
+          data.message || "Could not complete exchange."
+        );
         return;
       }
 
@@ -87,9 +97,12 @@ function MyRequests() {
         )
       );
 
-      setMessage("Skill exchange completed successfully!");
+      setMessage(
+        data.message || "Skill exchange completed successfully!"
+      );
 
     } catch (error) {
+      console.error(error);
       setMessage("Could not connect to backend.");
     } finally {
       setLoadingId(null);
@@ -134,7 +147,8 @@ function MyRequests() {
           </p>
 
           <p>
-            <strong>Status:</strong> {request.status || "Pending"}
+            <strong>Status:</strong>{" "}
+            {request.status || "Pending"}
           </p>
 
           {request.status === "Accepted" && (
@@ -149,7 +163,12 @@ function MyRequests() {
           )}
 
           {request.status === "Completed" && (
-            <p style={{ color: "green", fontWeight: "bold" }}>
+            <p
+              style={{
+                color: "green",
+                fontWeight: "bold"
+              }}
+            >
               Exchange Completed!
             </p>
           )}

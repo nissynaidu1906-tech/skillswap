@@ -1,5 +1,4 @@
 
-
 import {
   BrowserRouter,
   Routes,
@@ -8,7 +7,7 @@ import {
   useNavigate
 } from "react-router-dom";
 
-import "./App.css";
+import API_URL from "./api";
 
 import Login from "./Login";
 import Register from "./Register";
@@ -76,7 +75,6 @@ function Navbar() {
 function Home() {
   return (
     <div className="App">
-
       <section className="hero">
         <h1>Welcome to SkillSwap</h1>
         <p>Learn Skills. Share Knowledge.</p>
@@ -110,7 +108,6 @@ function Home() {
           </div>
         </div>
       </section>
-
     </div>
   );
 }
@@ -130,10 +127,14 @@ function Footer() {
 // CHECK BACKEND
 async function checkBackend() {
   try {
-    const response = await fetch("http://localhost:5001/");
-    const message = await response.text();
-    alert(message);
-  } catch {
+    const response = await fetch(`${API_URL}/api/skills`);
+
+    if (!response.ok) {
+      throw new Error("Backend error");
+    }
+
+    alert("Backend connected successfully!");
+  } catch (error) {
     alert("Could not connect to backend.");
   }
 }
@@ -142,7 +143,6 @@ async function checkBackend() {
 function App() {
   return (
     <BrowserRouter>
-
       <Navbar />
 
       <button
@@ -172,7 +172,6 @@ function App() {
       </Routes>
 
       <Footer />
-
     </BrowserRouter>
   );
 }

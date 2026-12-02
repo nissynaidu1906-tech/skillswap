@@ -5,8 +5,7 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import "./App.css";
 
-const API_URL = "http://localhost:5001";
-
+import API_URL from "./api";
 function Explore() {
   const [skills, setSkills] = useState([]);
   const [search, setSearch] = useState("");

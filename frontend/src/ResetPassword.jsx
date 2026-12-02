@@ -2,8 +2,7 @@
 
 import { useState } from "react";
 import { useSearchParams, Link } from "react-router-dom";
-
-const API_URL = "http://localhost:5001";
+import API_URL from "./api";
 
 function ResetPassword() {
   const [searchParams] = useSearchParams();

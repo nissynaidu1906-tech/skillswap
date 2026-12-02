@@ -9,7 +9,7 @@ require("dotenv").config();
 const db = require("./db");
 
 const app = express();
-const PORT = 5001;
+const PORT = process.env.PORT || 5001;
 
 // Add role column if it does not exist
 const userColumns = db.prepare("PRAGMA table_info(users)").all();

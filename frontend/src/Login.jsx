@@ -3,7 +3,7 @@ import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import "./App.css";
 
-const API_URL = "http://localhost:5001";
+import API_URL from "./api";
 
 function Login() {
   const navigate = useNavigate();

@@ -2,8 +2,7 @@
 
 import { useState } from "react";
 
-const API_URL = "http://localhost:5001";
-
+import API_URL from "./api";
 function ChangePassword() {
   const [currentPassword, setCurrentPassword] = useState("");
   const [newPassword, setNewPassword] = useState("");

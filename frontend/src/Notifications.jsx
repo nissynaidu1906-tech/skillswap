@@ -1,8 +1,7 @@
 
 import { useEffect, useState } from "react";
 
-const API_URL = "http://localhost:5001";
-
+import API_URL from "./api";
 function Notifications() {
   const [notifications, setNotifications] = useState([]);
   const [message, setMessage] = useState("Loading notifications...");
